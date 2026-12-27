@@ -1,0 +1,10 @@
+(lang dune 3.17)
+
+; "fuzz" is the profile for building the fuzzer (see README.md): it adds AFL-style
+; coverage counters to everything in this tree. This has to be a workspace file, because
+; an env stanza in fuzz/dune would not reach Core. shell.nix points dune at it.
+; Do not name it dune-workspace: dune would then take fuzz/ for the root of the project.
+(env
+ (fuzz
+  (ocamlopt_flags
+   (:standard -afl-instrument))))

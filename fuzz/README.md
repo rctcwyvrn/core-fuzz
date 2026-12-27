@@ -4,22 +4,50 @@ Runs Core's quickcheck tests under libFuzzer. libFuzzer mutates the bytes that t
 quickcheck generators draw their randomness from, guided by coverage counters in Core and
 Base.
 
-    nix-shell
+## Usage
+
+Build, from the root of the repository:
+
+    nix-shell fuzz/shell.nix
     dune build --profile fuzz ./fuzz
-    F=_build/default/fuzz/bin/core_fuzz.exe
+    F=$PWD/_build/default/fuzz/bin/core_fuzz.exe
+
+Both parts matter. Other profiles skip this directory, and the shell sets `DUNE_WORKSPACE`
+to `fuzz/workspace.dune`, which is what adds counters to Core. Without it the fuzzer builds
+and runs, but cannot see into Core.
+
+Pick a target and fuzz it, keeping interesting inputs in a corpus directory, which must
+exist:
+
     $F --list
-    mkdir -p /tmp/corpus
-    $F --target=core_fuzz_suite:map_model.ml:37 -max_total_time=60 /tmp/corpus
+    T=core_fuzz_suite:map_model.ml:37
+    mkdir -p /tmp/corpus/map
+    $F --target=$T -max_total_time=60 /tmp/corpus/map
 
-Anything after `--target` goes to libFuzzer: `-jobs`, `-merge=1`, `-minimize_crash=1`,
-`-timeout` and so on. Without a time limit it runs until it finds a failure.
+Without `-max_total_time` (seconds) or `-runs` it goes on until it finds a failure. A later
+run with the same directory continues from what it holds. Use one directory per target.
 
-A failure prints the quickcheck error, with the input already shrunk, and saves the bytes
-to `crash-<hash>` in the current directory. To replay it, pass that file instead of a
-corpus directory.
+Everything besides `--target` goes to libFuzzer; `$F --target=$T -help=1` lists its flags.
 
-The build must use `--profile fuzz`; other profiles skip this directory and add no
-counters. `dune build --profile fuzz @fuzz/runtest` runs the suite as ordinary tests.
+| To | Run |
+| --- | --- |
+| use 4 processes | `$F --target=$T -jobs=4 -workers=4 -max_total_time=60 /tmp/corpus/map` |
+| report inputs slower than 5 s | add `-timeout=5` |
+| replay a failure | `$F --target=$T crash-<hash>` |
+| shrink the saved bytes | `$F --target=$T -minimize_crash=1 -max_total_time=60 crash-<hash>` |
+| shrink a corpus | `$F --target=$T -merge=1 NEW_DIR /tmp/corpus/map` (`NEW_DIR` must exist) |
+| run the suite as ordinary tests | `dune build --profile fuzz @fuzz/runtest` |
+
+With `-jobs`, output goes to `fuzz-<n>.log` in the current directory.
+
+### Reading the output
+
+`ft:` counts the coverage features seen so far and `corp:` the inputs kept. If `ft:` stops
+rising early, the target has little left to explore.
+
+A failure prints the quickcheck error, with the input already shrunk, and exits with a
+nonzero status. The bytes are saved in the current directory as `crash-<hash>`, or
+`timeout-<hash>` for a hang; `-artifact_prefix=DIR/` saves them elsewhere.
 
 ## Adding targets
 

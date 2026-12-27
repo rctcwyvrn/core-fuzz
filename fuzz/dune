@@ -1,7 +1,0 @@
-; "fuzz" is the profile for building the fuzzer (see fuzz/README.md): it adds
-; AFL-style coverage counters to everything in this tree. Other profiles are
-; unaffected.
-(env
- (fuzz
-  (ocamlopt_flags
-   (:standard -afl-instrument))))

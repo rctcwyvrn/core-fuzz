@@ -1,5 +1,4 @@
-/* Glue between the OCaml runtime, ppx_inline_test and libFuzzer.
-   See driver_stubs.c.md. */
+/* Glue between the OCaml runtime, ppx_inline_test and libFuzzer. */
 
 #define _GNU_SOURCE
 #include <fcntl.h>
@@ -39,12 +38,15 @@ static char **fuzzer_argv;
 static int listing = 0;
 static int real_stdout, real_stderr;
 
-static int usage(const char *name) {
-  fprintf(stderr,
+static void usage(FILE *out, const char *name) {
+  fprintf(out,
           "usage: %s --list\n"
-          "       %s --target=LIB:FILE:LINE [libFuzzer flags] [corpus dirs]\n",
-          name, name);
-  return 2;
+          "       %s --target=LIB:FILE:LINE [libFuzzer flags] [corpus dirs]\n"
+          "       %s --target=LIB:FILE:LINE FILE   replay a saved input\n"
+          "\n"
+          "--list prints the targets. --target=... -help=1 lists libFuzzer's flags.\n"
+          "See fuzz/README.md.\n",
+          name, name, name);
 }
 
 static void silence(int fd) {
@@ -94,6 +96,10 @@ int __wrap_main(int argc, char **argv) {
   fuzzer_argv = argv;
   for (int i = 1; i < argc; i++) {
     if (strcmp(argv[i], "--list") == 0) return list_targets(argv[0]);
+    if (strcmp(argv[i], "--help") == 0) {
+      usage(stdout, argv[0]);
+      return 0;
+    }
     if (strncmp(argv[i], flag, sizeof flag - 1) == 0) {
       /* Copy: libFuzzer passes argv on to its subprocesses. */
       char *library = strdup(argv[i] + sizeof flag - 1);
@@ -103,7 +109,8 @@ int __wrap_main(int argc, char **argv) {
       return run_tests(argv[0], library, location);
     }
   }
-  return usage(argv[0]);
+  usage(stderr, argv[0]);
+  return 2;
 }
 
 value core_fuzz_listing(value unit) {
