@@ -1,0 +1,22 @@
+(library
+ (name core_fuzz_driver)
+ (enabled_if
+  (= %{profile} fuzz))
+ (foreign_stubs
+  (language c)
+  (names driver_stubs))
+ (c_library_flags
+  (:include link_flags.sexp))
+ (libraries base base_quickcheck ppx_inline_test.runtime-lib stdio)
+ ; Not -afl-instrument: only the code under test should count.
+ (ocamlopt_flags -g))
+
+; LIBFUZZER_DIR comes from shell.nix.
+(rule
+ (enabled_if
+  (= %{profile} fuzz))
+ (action
+  (with-stdout-to
+   link_flags.sexp
+   (echo
+    "(-L%{env:LIBFUZZER_DIR=LIBFUZZER_DIR-is-not-set} -l:libclang_rt.fuzzer_no_main-x86_64.a -lstdc++ -lm -lpthread)"))))

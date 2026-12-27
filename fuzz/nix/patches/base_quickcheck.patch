@@ -1,0 +1,120 @@
+--- a/src/base_quickcheck.ml
++++ b/src/base_quickcheck.ml
+@@ -3,6 +3,7 @@
+ module Shrinker = Shrinker
+ module Test = Test
+ module Export = Export
++module Fuzz_hook = Fuzz_hook
+ include Export
+ 
+ (**/**)
+--- a/src/fuzz_hook.ml
++++ b/src/fuzz_hook.ml
+@@ -0,0 +1,5 @@
++open! Base
++
++type prepare = string -> unit -> unit Or_error.t
++
++let loop : (prepare -> unit) option ref = ref None
+--- a/src/fuzz_hook.mli
++++ b/src/fuzz_hook.mli
+@@ -0,0 +1,11 @@
++(** Lets a fuzzer take over [Test.run] and everything built on it. *)
++
++open! Base
++
++(** [prepare bytes] generates a test input from [bytes]. Applying the result runs the
++    property on that input, and shrinks it if the property fails. *)
++type prepare = string -> unit -> unit Or_error.t
++
++(** When set, quickcheck tests call this instead of running their usual trials. [examples]
++    are not run. *)
++val loop : (prepare -> unit) option ref
+--- a/src/generator.ml
++++ b/src/generator.ml
+@@ -312,6 +312,8 @@
+     if len = 0
+     then []
+     else (
++      (* When fuzzing, keep the elements at the same place in the input whatever [len] is. *)
++      let random = Splittable_random.detach random in
+       let sizes = Array.init len ~f:(fun _ -> 0) in
+       let remaining = size - (len - min_length) in
+       let max_index = len - 1 in
+--- a/src/test.ml
++++ b/src/test.ml
+@@ -99,14 +99,41 @@
+      |> Sequence.map ~f:(fun size -> Generator.generate generator ~size ~random))
+ ;;
+ 
++(* The first byte picks the size, the rest drive the generator. *)
++let fuzz_generate ~config ~generator =
++  let sizes =
++    Sequence.take (Config.sizes config) (Int.min 256 (Config.test_count config))
++    |> Sequence.to_array
++  in
++  if Array.is_empty sizes then raise_s [%message "Base_quickcheck: no sizes to fuzz with"];
++  fun bytes ->
++    let size_index = if String.is_empty bytes then 0 else Char.to_int bytes.[0] in
++    let random = Splittable_random.of_bytes (String.drop_prefix bytes 1) in
++    Generator.generate generator ~size:sizes.(size_index % Array.length sizes) ~random
++;;
++
+ let with_sample ~f ?(config = default_config) ?(examples = []) generator =
+   let sequence = input_sequence ~config ~examples ~generator in
+   f sequence
+ ;;
+ 
++let run_trials = with_sample
++
++let with_sample ~f ?config ?examples generator =
++  match !Fuzz_hook.loop with
++  | None -> run_trials ~f ?config ?examples generator
++  | Some loop ->
++    let config = Option.value config ~default:default_config in
++    let generate = fuzz_generate ~config ~generator in
++    loop (fun bytes ->
++      let input = generate bytes in
++      fun () -> f (Sequence.singleton input));
++    Ok ()
++;;
++
+ let result (type a) ~f ?(config = default_config) ?(examples = []) m =
+   let (module M : S with type t = a) = m in
+-  with_sample M.quickcheck_generator ~config ~examples ~f:(fun sequence ->
++  run_trials M.quickcheck_generator ~config ~examples ~f:(fun sequence ->
+     match
+       Sequence.fold_result sequence ~init:() ~f:(fun () input ->
+         match f input with
+@@ -126,11 +153,26 @@
+     Or_error.try_with_join ~backtrace:(Backtrace.Exn.am_recording ()) (fun () -> f x)
+     [@nontail]
+   in
+-  match result ~f ?config ?examples (module M) with
+-  | Ok () -> Ok ()
+-  | Error (input, error) ->
+-    Or_error.error_s
+-      [%message "Base_quickcheck.Test.run: test failed" (input : M.t) (error : Error.t)]
++  let or_error = function
++    | Ok () -> Ok ()
++    | Error (input, error) ->
++      Or_error.error_s
++        [%message "Base_quickcheck.Test.run: test failed" (input : M.t) (error : Error.t)]
++  in
++  match !Fuzz_hook.loop with
++  | None -> or_error (result ~f ?config ?examples (module M))
++  | Some loop ->
++    let config = Option.value config ~default:default_config in
++    let generate = fuzz_generate ~config ~generator:M.quickcheck_generator in
++    loop (fun bytes ->
++      let input = generate bytes in
++      fun () ->
++        match f input with
++        | Ok () -> Ok ()
++        | Error error ->
++          or_error
++            (Error (shrink_error ~shrinker:M.quickcheck_shrinker ~config ~f input error)));
++    Ok ()
+ ;;
+ 
+ let with_sample_exn ~f ?config ?examples generator =

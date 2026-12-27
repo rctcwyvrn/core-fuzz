@@ -1,0 +1,9 @@
+(executable
+ (name core_fuzz)
+ (enabled_if
+  (= %{profile} fuzz))
+ ; Order matters: the driver must be initialised before any test.
+ (libraries core_fuzz_driver ppx_inline_test.runner.lib core core_fuzz_suite)
+ ; -linkall: tests register themselves when their module is linked.
+ (link_flags
+  (-linkall -ccopt -Wl,--wrap=main)))

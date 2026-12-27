@@ -1,0 +1,979 @@
+{
+ "version": "v0.18~preview.133.03+642",
+ "packages": {
+  "am_running_test": {
+   "url": "https://github.com/janestreet/am_running_test/archive/b8305011f02ff59b04b558af0fc6734a50f590f3.tar.gz",
+   "sha256": "ce547e5d75b91629d5a3cc48e09093bcfbfdc4bb8e66899d25affe221a1c178c",
+   "deps": [
+    "dune",
+    "ocaml"
+   ]
+  },
+  "base": {
+   "url": "https://github.com/janestreet/base/archive/49a861eb32041978d72e369f85f89a4547a50f1f.tar.gz",
+   "sha256": "bdcf3f74e026c8bd0927fa3e77a62436e50b5fca63b7fb179e57b354c9af6f2b",
+   "deps": [
+    "base_stubs",
+    "basement",
+    "capsule0",
+    "dune",
+    "nonempty_list_type",
+    "ocaml",
+    "ocaml_intrinsics_kernel",
+    "ppx_array_base",
+    "ppx_base",
+    "ppxlib",
+    "ppxlib_jane",
+    "sexplib0"
+   ]
+  },
+  "base_bigstring": {
+   "url": "https://github.com/janestreet/base_bigstring/archive/46175cbed6cba637bf44414910680fd558d4c635.tar.gz",
+   "sha256": "4092a7dd170307799a426677c2bd02f708d00fb456e14bedff6804f453a1908a",
+   "deps": [
+    "base",
+    "dune",
+    "int_repr",
+    "ocaml",
+    "ppx_jane",
+    "sexplib"
+   ]
+  },
+  "base_internalhash_types": {
+   "url": "https://github.com/janestreet/base_internalhash_types/archive/f67fe1b49e2e57dbbf53e79f5286f16ad764956e.tar.gz",
+   "sha256": "9d102485b55c1ef5919af4c9552b4afdf96316ef3d41ebdd1f93935b3af6fea0",
+   "deps": [
+    "basement",
+    "dune",
+    "ocaml"
+   ]
+  },
+  "base_quickcheck": {
+   "url": "https://github.com/janestreet/base_quickcheck/archive/d0a08b139d31a6fec5c6aeac9e3d274490fc29ed.tar.gz",
+   "sha256": "6012386ae5cc058da2fcfde040e2f47ec4568f00f6f93288465f75b5dc08dd05",
+   "deps": [
+    "base",
+    "basement",
+    "dune",
+    "ocaml",
+    "ppx_base",
+    "ppx_fields_conv",
+    "ppx_helpers",
+    "ppx_let",
+    "ppx_portable",
+    "ppx_sexp_message",
+    "ppx_sexp_value",
+    "ppx_shorthand",
+    "ppx_template",
+    "ppxlib",
+    "ppxlib_jane",
+    "splittable_random"
+   ]
+  },
+  "base_stubs": {
+   "url": "https://github.com/janestreet/base_stubs/archive/9cced27286d4ab400070aaed4db988f0cb0b20e6.tar.gz",
+   "sha256": "77da2f6a5eacf459ef95d22dc1c8f093d9f6988cde31fd2a992db8caa6580387",
+   "deps": [
+    "dune",
+    "dune-configurator",
+    "ocaml"
+   ]
+  },
+  "basement": {
+   "url": "https://github.com/janestreet/basement/archive/2d2ea7a255fece7fa9e145c20657bd2c5a4bd4b5.tar.gz",
+   "sha256": "abf1b302a935569d2d083f596522e1d032f4186b8492a387cb590b3107060ca7",
+   "deps": [
+    "dune",
+    "ocaml"
+   ]
+  },
+  "bin_prot": {
+   "url": "https://github.com/janestreet/bin_prot/archive/13a8eb43ed2ed6b3bb48ecd12a9f85996a3fc6fa.tar.gz",
+   "sha256": "6e702dd1a596b218bb0f76cdde88bf0987e5b0dbd6184f8c96e3258021e123f3",
+   "deps": [
+    "base",
+    "basement",
+    "dune",
+    "ocaml",
+    "ppx_compare",
+    "ppx_custom_printf",
+    "ppx_fields_conv",
+    "ppx_globalize",
+    "ppx_optcomp",
+    "ppx_sexp_conv",
+    "ppx_stable_witness",
+    "ppx_template",
+    "ppx_variants_conv"
+   ]
+  },
+  "capitalization": {
+   "url": "https://github.com/janestreet/capitalization/archive/affe8ddd8fe450dfb6b613dabfc1a1a2454a4c47.tar.gz",
+   "sha256": "a148f4a2cfe298eadf2eb09e61c084d176c82e1f1120ce101fa46174038cc1d1",
+   "deps": [
+    "dune",
+    "ocaml",
+    "ppx_base",
+    "ppx_helpers",
+    "ppxlib",
+    "sexplib0"
+   ]
+  },
+  "capsule": {
+   "url": "https://github.com/janestreet/capsule/archive/2d69d243c743328b663182c073821cbaa918439c.tar.gz",
+   "sha256": "57d7876bd7d177628c6bb640dc04fdaa49a0d95a811855be2391d59557bd64ab",
+   "deps": [
+    "base",
+    "capsule0",
+    "dune",
+    "ocaml",
+    "ppx_sexp_conv",
+    "ppx_template"
+   ]
+  },
+  "capsule0": {
+   "url": "https://github.com/janestreet/capsule0/archive/43937c4d87ce768e898a36ff3584613b0ca4294d.tar.gz",
+   "sha256": "601fddd6f94bda50776bcf37d2e56754ebb397b7ffa75b4d93d60c9613b42ca2",
+   "deps": [
+    "basement",
+    "dune",
+    "ocaml",
+    "ppx_template",
+    "sexp_type"
+   ]
+  },
+  "fieldslib": {
+   "url": "https://github.com/janestreet/fieldslib/archive/9410390356d0a204fd5815e97655e83b61a16941.tar.gz",
+   "sha256": "82a72793023f4837f7a0ffdcaa25650907c732c31994a296f88ae94a799976d2",
+   "deps": [
+    "base",
+    "dune",
+    "ocaml"
+   ]
+  },
+  "int_repr": {
+   "url": "https://github.com/janestreet/int_repr/archive/4db3f0e07b12363284a4f202888f08d5c795f661.tar.gz",
+   "sha256": "d9c924efb876af3211627762cf4d5a3f3e845ddb9415625bfd2407585f47a416",
+   "deps": [
+    "base",
+    "dune",
+    "ocaml",
+    "ppx_jane"
+   ]
+  },
+  "jane-street-headers": {
+   "url": "https://github.com/janestreet/jane-street-headers/archive/19b5eb69d47570fe907d51386393c1ef236ddbd1.tar.gz",
+   "sha256": "4c014dc0a600fee898e70682e7159a586a435aa9274f7bacc73cd04bf02d42a3",
+   "deps": [
+    "dune",
+    "ocaml"
+   ]
+  },
+  "jst-config": {
+   "url": "https://github.com/janestreet/jst-config/archive/62c9bfc323b1e47f1a9c67d224bfbd27e23deb06.tar.gz",
+   "sha256": "ced02b508b48604ad70976e1b1eb2a7e97512852ba9ba6dbc810bdc5a34f8dbf",
+   "deps": [
+    "base",
+    "dune",
+    "dune-configurator",
+    "ocaml",
+    "ppx_assert"
+   ]
+  },
+  "nonempty_list_type": {
+   "url": "https://github.com/janestreet/nonempty_list_type/archive/98613182ae8c8aa8ad28cc1f85bad386e9fe5c42.tar.gz",
+   "sha256": "c26f7122b16cf7882b31a231059cbc333f52df687706d4530af666530c956fc8",
+   "deps": [
+    "dune",
+    "ocaml"
+   ]
+  },
+  "ocaml_intrinsics_kernel": {
+   "url": "https://github.com/janestreet/ocaml_intrinsics_kernel/archive/12979a2e7dec866f9900876eb62924f4dc1aa4bb.tar.gz",
+   "sha256": "2472086571f511bd675c613b0cacbbf68112719ebcc3c18c867ba653d7000c93",
+   "deps": [
+    "basement",
+    "dune",
+    "ocaml"
+   ]
+  },
+  "parsexp": {
+   "url": "https://github.com/janestreet/parsexp/archive/58f66da2681f57449fb9a0ce8df7153367886d46.tar.gz",
+   "sha256": "7c8ecc9578b17bf075b2ee5547bdd9347339d505a39da396454611f1262b5fdd",
+   "deps": [
+    "basement",
+    "capsule0",
+    "dune",
+    "ocaml",
+    "ppx_js_style",
+    "ppx_sexp_conv",
+    "sexplib0",
+    "unique"
+   ]
+  },
+  "portable": {
+   "url": "https://github.com/janestreet/portable/archive/962a2c932868dc6fcde848d80d73f5760a4f4102.tar.gz",
+   "sha256": "18506ab983f6c9dcd7050fe702c6cf3e65d311227f965fc1a3d775f2f91071b5",
+   "deps": [
+    "base",
+    "base_quickcheck",
+    "basement",
+    "capsule",
+    "dune",
+    "ocaml",
+    "ppx_compare",
+    "ppx_sexp_conv",
+    "ppx_shorthand",
+    "ppx_template"
+   ]
+  },
+  "ppx_array_base": {
+   "url": "https://github.com/janestreet/ppx_array_base/archive/f27952788365a19197e9bf2aae6e0006385f1bff.tar.gz",
+   "sha256": "cb820f9179b1deb4ddbdcc6adeacdedefeef636c4004c4adc4a81bdf51f2a80c",
+   "deps": [
+    "dune",
+    "ocaml",
+    "ppx_helpers",
+    "ppxlib",
+    "ppxlib_jane"
+   ]
+  },
+  "ppx_assert": {
+   "url": "https://github.com/janestreet/ppx_assert/archive/1e1db53006e71d8ec5c49e0ae09b94abb047bb25.tar.gz",
+   "sha256": "f503309102a42e9c308b07702aadca22ab09e6363765a7b87c243f3eae45dd27",
+   "deps": [
+    "basement",
+    "dune",
+    "ocaml",
+    "ppx_compare",
+    "ppx_here",
+    "ppx_sexp_conv",
+    "ppx_template",
+    "ppxlib",
+    "ppxlib_jane",
+    "sexplib0"
+   ]
+  },
+  "ppx_base": {
+   "url": "https://github.com/janestreet/ppx_base/archive/9d900e9eaea4e036025b57412ffd7c480ef7bc94.tar.gz",
+   "sha256": "bfa8e002e3077e55a939f0d0e02e23cab7160777509c27c048b32e16bfb5c1d4",
+   "deps": [
+    "dune",
+    "ocaml",
+    "ppx_compare",
+    "ppx_enumerate",
+    "ppx_globalize",
+    "ppx_hash",
+    "ppx_sexp_conv",
+    "ppx_shorthand",
+    "ppx_template",
+    "ppxlib"
+   ]
+  },
+  "ppx_bench": {
+   "url": "https://github.com/janestreet/ppx_bench/archive/35e287f4c067b8b798d151aa626c48875d35e153.tar.gz",
+   "sha256": "0a96566705b593ca583ecfcd648cd4702aaf051466a5866f0a0719586369078d",
+   "deps": [
+    "dune",
+    "ocaml",
+    "ppx_inline_test",
+    "ppxlib"
+   ]
+  },
+  "ppx_bin_prot": {
+   "url": "https://github.com/janestreet/ppx_bin_prot/archive/5dbbed3c7f95990c9a116b9528710c0748339a9c.tar.gz",
+   "sha256": "e0c4f1cae40db914ad725f84056cdfb6ea1ba77cf719ddaee550553b402aef5e",
+   "deps": [
+    "basement",
+    "bin_prot",
+    "dune",
+    "ocaml",
+    "ppx_helpers",
+    "ppx_here",
+    "ppxlib",
+    "ppxlib_jane"
+   ]
+  },
+  "ppx_compare": {
+   "url": "https://github.com/janestreet/ppx_compare/archive/bcd2aefedf80ec4981df7157502d1bf2572c8b1a.tar.gz",
+   "sha256": "0eb47c6fa2535ca789632124f43070dce69f984c7306bb112bfca360d4fbf097",
+   "deps": [
+    "basement",
+    "dune",
+    "ocaml",
+    "ppx_helpers",
+    "ppx_shorthand",
+    "ppx_template",
+    "ppxlib",
+    "ppxlib_jane"
+   ]
+  },
+  "ppx_custom_printf": {
+   "url": "https://github.com/janestreet/ppx_custom_printf/archive/e0bdb149209766758d9bcf5dede6f4d820004396.tar.gz",
+   "sha256": "dc8fd274aa10d91ed5c835e4592912ec8264c14a86054ac4625106f90d9fec06",
+   "deps": [
+    "dune",
+    "ocaml",
+    "ppx_helpers",
+    "ppx_sexp_conv",
+    "ppxlib"
+   ]
+  },
+  "ppx_debug_assert": {
+   "url": "https://github.com/janestreet/ppx_debug_assert/archive/d84897d4d8d29d7d69995c0c1eb460a8a1c25dd2.tar.gz",
+   "sha256": "b410f700da39936efc4b8085f63ac17e51aec5300920dc2dba70379dbcf74ebc",
+   "deps": [
+    "dune",
+    "ocaml",
+    "ppxlib"
+   ]
+  },
+  "ppx_diff": {
+   "url": "https://github.com/janestreet/ppx_diff/archive/6da644a19896638bebd461fd665ed7f3ed1e1b62.tar.gz",
+   "sha256": "faf4757624c9742da96b106f3c5556683f2eecc734c29198ed50736dff2a4764",
+   "deps": [
+    "base",
+    "dune",
+    "ocaml",
+    "ppx_compare",
+    "ppx_enumerate",
+    "ppx_helpers",
+    "ppx_jane",
+    "ppx_stable_witness",
+    "ppxlib",
+    "ppxlib_jane"
+   ]
+  },
+  "ppx_disable_unused_warnings": {
+   "url": "https://github.com/janestreet/ppx_disable_unused_warnings/archive/02bbb95ed2628c351eb43de8f22c9151a8d93957.tar.gz",
+   "sha256": "b9ca8a81813cf91f888d6a88c4eeb33b1c467e183093e81d8c2036c9638b2dff",
+   "deps": [
+    "dune",
+    "ocaml",
+    "ppxlib"
+   ]
+  },
+  "ppx_enumerate": {
+   "url": "https://github.com/janestreet/ppx_enumerate/archive/18193514f367a615fe57b6475ba4567c95e87654.tar.gz",
+   "sha256": "c8e8a665f4d35f5c6a4e996a2432746b943a4f2a6a03484b0b7555fcb1cdcf0c",
+   "deps": [
+    "basement",
+    "dune",
+    "ocaml",
+    "ppxlib",
+    "ppxlib_jane"
+   ]
+  },
+  "ppx_expect": {
+   "url": "https://github.com/janestreet/ppx_expect/archive/a44cdf2b5a81ae50551722a74bf1339d43fe6790.tar.gz",
+   "sha256": "ec02c9db76331266056c8f0b0f58aaf852e918a286636404e12e91bfd017a965",
+   "deps": [
+    "base",
+    "capsule",
+    "dune",
+    "ocaml",
+    "portable",
+    "ppx_fuelproof",
+    "ppx_helpers",
+    "ppx_here",
+    "ppx_inline_test",
+    "ppxlib",
+    "stdio"
+   ]
+  },
+  "ppx_fields_conv": {
+   "url": "https://github.com/janestreet/ppx_fields_conv/archive/978c05bc0ffa5d00883e3e224a593eb1605c66a4.tar.gz",
+   "sha256": "240e9510eecc905afe64722f9c7f9fb333104d539f31afae7febf59f8cc6f83f",
+   "deps": [
+    "dune",
+    "fieldslib",
+    "ocaml",
+    "ppx_helpers",
+    "ppxlib",
+    "ppxlib_jane"
+   ]
+  },
+  "ppx_fixed_literal": {
+   "url": "https://github.com/janestreet/ppx_fixed_literal/archive/772ca29b5cc1ef6b4968ba47399dde2c60a52a0f.tar.gz",
+   "sha256": "623eee738d723354d79b42141667d3594707b66d2ec3b01341fc8d4cea4a45a4",
+   "deps": [
+    "dune",
+    "ocaml",
+    "ppx_helpers",
+    "ppxlib"
+   ]
+  },
+  "ppx_fuelproof": {
+   "url": "https://github.com/janestreet/ppx_fuelproof/archive/99c49f1c75762a90ffde2d1f14bc2968162caa92.tar.gz",
+   "sha256": "b2efe46988bdf67e7b2c09a01320e770014042541ca24210b7268203af01cc59",
+   "deps": [
+    "basement",
+    "dune",
+    "ocaml",
+    "ppx_compare",
+    "ppx_helpers",
+    "ppx_let",
+    "ppx_sexp_conv",
+    "ppxlib",
+    "ppxlib_jane"
+   ]
+  },
+  "ppx_globalize": {
+   "url": "https://github.com/janestreet/ppx_globalize/archive/6bdf680a0275ebca613687d21fdb840bf73abcf8.tar.gz",
+   "sha256": "70ecb8e99554a37ef2ba4ad415212168cebf3cd1eeda2236761eb49a62358107",
+   "deps": [
+    "dune",
+    "ocaml",
+    "ppx_helpers",
+    "ppxlib",
+    "ppxlib_jane"
+   ]
+  },
+  "ppx_hash": {
+   "url": "https://github.com/janestreet/ppx_hash/archive/43dc4f9701963c3dbf597274c38cdcd1e07dc0f1.tar.gz",
+   "sha256": "2c9598df746f02edfba88ae9da99dfdfc79941871afbdc833698ddfe9574ab9d",
+   "deps": [
+    "base_internalhash_types",
+    "basement",
+    "dune",
+    "ocaml",
+    "ppx_compare",
+    "ppx_helpers",
+    "ppx_sexp_conv",
+    "ppxlib",
+    "ppxlib_jane"
+   ]
+  },
+  "ppx_helpers": {
+   "url": "https://github.com/janestreet/ppx_helpers/archive/ba7704a49bf4eda4619797ec8def494052a55669.tar.gz",
+   "sha256": "9896f0ea6e8d035c2635749eafce8c0b35adcb52eb48b8a9f1f66fe8137b454d",
+   "deps": [
+    "base_internalhash_types",
+    "basement",
+    "dune",
+    "nonempty_list_type",
+    "ocaml",
+    "ppx_enumerate",
+    "ppxlib",
+    "ppxlib_jane",
+    "sexplib0"
+   ]
+  },
+  "ppx_here": {
+   "url": "https://github.com/janestreet/ppx_here/archive/8ad60c80cbea3b45e180bb3469f8a867f261296f.tar.gz",
+   "sha256": "45d5cb5869f91460b1af472a308b905b2c07bd90c70365f31018d19a64a178c3",
+   "deps": [
+    "dune",
+    "ocaml",
+    "ppx_helpers",
+    "ppxlib",
+    "ppxlib_jane"
+   ]
+  },
+  "ppx_ignore_instrumentation": {
+   "url": "https://github.com/janestreet/ppx_ignore_instrumentation/archive/93dd55f48ae098d175198abe3c4aa4937c3d1c25.tar.gz",
+   "sha256": "187971cb2902be39df19536910b1afab23c83b71c1434e29c55082e78657414d",
+   "deps": [
+    "dune",
+    "ocaml",
+    "ppxlib"
+   ]
+  },
+  "ppx_inline_test": {
+   "url": "https://github.com/janestreet/ppx_inline_test/archive/c90191a9daea8772bac7d6dfd261cb20482c0967.tar.gz",
+   "sha256": "bd6fb8d4cffebf51c0e5babc2c9b8e5d767b880278d9d48d00c11c9fb6a4014d",
+   "deps": [
+    "base",
+    "basement",
+    "dune",
+    "ocaml",
+    "ppx_helpers",
+    "ppxlib",
+    "ppxlib_jane",
+    "sexplib0",
+    "time_now"
+   ]
+  },
+  "ppx_int63_literal": {
+   "url": "https://github.com/janestreet/ppx_int63_literal/archive/7f9f2e5434ce9997d8173365107859b03dbb7d00.tar.gz",
+   "sha256": "b895bbe7d013af86371c961aa18970dae10029fab4c80d183737f018461c1ce6",
+   "deps": [
+    "dune",
+    "ocaml",
+    "ppx_helpers",
+    "ppxlib"
+   ]
+  },
+  "ppx_jane": {
+   "url": "https://github.com/janestreet/ppx_jane/archive/86ac0e61df009c5e1ae2fba5226d5eee1c13e9e9.tar.gz",
+   "sha256": "3d37c054a3faa5919fb082ca722757432d9075a7dca3486a39c471f6b597c77a",
+   "deps": [
+    "base_quickcheck",
+    "dune",
+    "ocaml",
+    "ppx_assert",
+    "ppx_base",
+    "ppx_bench",
+    "ppx_bin_prot",
+    "ppx_custom_printf",
+    "ppx_debug_assert",
+    "ppx_disable_unused_warnings",
+    "ppx_expect",
+    "ppx_fields_conv",
+    "ppx_fixed_literal",
+    "ppx_here",
+    "ppx_ignore_instrumentation",
+    "ppx_inline_test",
+    "ppx_int63_literal",
+    "ppx_let",
+    "ppx_log",
+    "ppx_module_timer",
+    "ppx_optional",
+    "ppx_pipebang",
+    "ppx_sexp_message",
+    "ppx_sexp_value",
+    "ppx_shorthand",
+    "ppx_stable",
+    "ppx_stable_witness",
+    "ppx_string",
+    "ppx_string_conv",
+    "ppx_template",
+    "ppx_tydi",
+    "ppx_typed_fields",
+    "ppx_typerep_conv",
+    "ppx_var_name",
+    "ppx_variants_conv",
+    "ppxlib"
+   ]
+  },
+  "ppx_js_style": {
+   "url": "https://github.com/janestreet/ppx_js_style/archive/c1a57422fc9e47ced5b03b11800ba3b058c4c6f4.tar.gz",
+   "sha256": "891ca87f0afbbccc06046000065660aefc217cd33e5d34fb721ea39ddc6e26ec",
+   "deps": [
+    "dune",
+    "ocaml",
+    "ocaml-compiler-libs",
+    "odoc-parser",
+    "ppxlib",
+    "ppxlib_jane"
+   ]
+  },
+  "ppx_let": {
+   "url": "https://github.com/janestreet/ppx_let/archive/41bf53abf4ba66b4edace067cfc3518211054232.tar.gz",
+   "sha256": "c9cf4503fbe1cbb4cf925da2849e02afb6324b78b5b98bb46832fea7efa53b4f",
+   "deps": [
+    "dune",
+    "ocaml",
+    "ppx_helpers",
+    "ppx_here",
+    "ppxlib",
+    "ppxlib_jane"
+   ]
+  },
+  "ppx_log": {
+   "url": "https://github.com/janestreet/ppx_log/archive/54890cbe478b7e8185ee8144085fc348452a2878.tar.gz",
+   "sha256": "f247c5a8f7b375738b7cc586b0f13df5fe66629b922a37609ed7cc0dec90e753",
+   "deps": [
+    "base",
+    "dune",
+    "ocaml",
+    "ppx_compare",
+    "ppx_enumerate",
+    "ppx_expect",
+    "ppx_helpers",
+    "ppx_here",
+    "ppx_let",
+    "ppx_sexp_conv",
+    "ppx_sexp_message",
+    "ppx_sexp_value",
+    "ppx_string",
+    "ppx_template",
+    "ppxlib",
+    "sexplib"
+   ]
+  },
+  "ppx_module_timer": {
+   "url": "https://github.com/janestreet/ppx_module_timer/archive/c282cd6419daf90a29ecaa021e12fe15ec03ba05.tar.gz",
+   "sha256": "85aa6c665bb40f427cb4f66d016cfab2313a32704bf66f5d6205d6f657485dd8",
+   "deps": [
+    "base",
+    "dune",
+    "ocaml",
+    "ppx_base",
+    "ppx_helpers",
+    "ppxlib",
+    "ppxlib_jane",
+    "stdio",
+    "time_now"
+   ]
+  },
+  "ppx_optcomp": {
+   "url": "https://github.com/janestreet/ppx_optcomp/archive/280c4f3a42e9191b88debc56e63b28ba61337c70.tar.gz",
+   "sha256": "75bb7d19e55d4651d49574b87e16c1f932f39d9385e020b2a9693c0bcc0ee500",
+   "deps": [
+    "dune",
+    "ocaml",
+    "ocaml-compiler-libs",
+    "ppxlib",
+    "ppxlib_jane"
+   ]
+  },
+  "ppx_optional": {
+   "url": "https://github.com/janestreet/ppx_optional/archive/8f78cbfdb6ab3970fb157e1bcdb55a78f0378c60.tar.gz",
+   "sha256": "badab2f29763cde826c9900210c483aaffb9e69863381fa27160eaf674e2d67d",
+   "deps": [
+    "dune",
+    "ocaml",
+    "ppx_helpers",
+    "ppxlib",
+    "ppxlib_jane"
+   ]
+  },
+  "ppx_pipebang": {
+   "url": "https://github.com/janestreet/ppx_pipebang/archive/c2dc11dbf7b2c57c17e623483531a245694e22f6.tar.gz",
+   "sha256": "f4b1eb3f42bb65a4727cb4a78c2dcda0ff009997a9e6586f4b205c19e7affb5d",
+   "deps": [
+    "dune",
+    "ocaml",
+    "ppxlib",
+    "ppxlib_jane"
+   ]
+  },
+  "ppx_portable": {
+   "url": "https://github.com/janestreet/ppx_portable/archive/7af24fd5560e12cda35340f3ddbf7a49f4968475.tar.gz",
+   "sha256": "0a9395ee66140e5268318780bff06f50fd894c766ece3ec06b16254d1ef50e06",
+   "deps": [
+    "base",
+    "dune",
+    "ocaml",
+    "ppx_js_style",
+    "ppxlib",
+    "ppxlib_jane"
+   ]
+  },
+  "ppx_sexp_conv": {
+   "url": "https://github.com/janestreet/ppx_sexp_conv/archive/7820f329f53a218496f73bbe53e3293d325208db.tar.gz",
+   "sha256": "78e8f25c4a6db903ed75d66d600105667b67bd6ae5dccba0d715a5f0999953f0",
+   "deps": [
+    "basement",
+    "dune",
+    "ocaml",
+    "ppx_helpers",
+    "ppxlib",
+    "ppxlib_jane",
+    "sexplib0"
+   ]
+  },
+  "ppx_sexp_message": {
+   "url": "https://github.com/janestreet/ppx_sexp_message/archive/f2a31a58342eb4ec0f4754320811f4b05270ea7a.tar.gz",
+   "sha256": "0bb18210c3b1444dbd1b2e22cf229ba879c796110db205b8a19d6711151385f0",
+   "deps": [
+    "dune",
+    "ocaml",
+    "ppx_helpers",
+    "ppx_here",
+    "ppx_sexp_conv",
+    "ppxlib"
+   ]
+  },
+  "ppx_sexp_value": {
+   "url": "https://github.com/janestreet/ppx_sexp_value/archive/c95044eb25f44b8303c4e7db0d3716da71e804f7.tar.gz",
+   "sha256": "780c7eb73160c869ea51a7f7bd2899d250dd8eda16cc8686a88a0f69ffa196f5",
+   "deps": [
+    "dune",
+    "ocaml",
+    "ppx_helpers",
+    "ppx_here",
+    "ppx_sexp_conv",
+    "ppxlib"
+   ]
+  },
+  "ppx_shorthand": {
+   "url": "https://github.com/janestreet/ppx_shorthand/archive/950287445ede63a5a61e26e1b566f3ba8948c59a.tar.gz",
+   "sha256": "ed59088c4ed15fbb6bb20ecd388ddf912879300d860c2136c8414441d885ec11",
+   "deps": [
+    "dune",
+    "ocaml",
+    "ppxlib",
+    "ppxlib_jane"
+   ]
+  },
+  "ppx_stable": {
+   "url": "https://github.com/janestreet/ppx_stable/archive/59e4df66c0df0447b7b8a0306f1dc0f910704b78.tar.gz",
+   "sha256": "66bf1ed5afb9285e23d58044f9bb90c0ed8f00a806023f4acfaaf3b637ed1266",
+   "deps": [
+    "base",
+    "dune",
+    "ocaml",
+    "ppx_helpers",
+    "ppx_template",
+    "ppxlib",
+    "ppxlib_jane"
+   ]
+  },
+  "ppx_stable_witness": {
+   "url": "https://github.com/janestreet/ppx_stable_witness/archive/251ebf1a7a4f103c6867abdc65ce12287187f542.tar.gz",
+   "sha256": "b18dca7256ae8104a2e01b533cba1d38057fe4ecaa1e8cf166d833495cef63df",
+   "deps": [
+    "basement",
+    "dune",
+    "ocaml",
+    "ppx_helpers",
+    "ppxlib",
+    "ppxlib_jane"
+   ]
+  },
+  "ppx_string": {
+   "url": "https://github.com/janestreet/ppx_string/archive/392d2c4c81fcf21c5d51b968784ad2de2fbeb514.tar.gz",
+   "sha256": "a2c96226da02aa4adab839e0b0a8561c50e1971393299337adc89326d01b417e",
+   "deps": [
+    "dune",
+    "ocaml",
+    "ppx_base",
+    "ppx_helpers",
+    "ppx_template",
+    "ppxlib"
+   ]
+  },
+  "ppx_string_conv": {
+   "url": "https://github.com/janestreet/ppx_string_conv/archive/8e80a5bfd183c2cf2e2349db94c4d23472966bdd.tar.gz",
+   "sha256": "6499ef44cbfd1f1006e12de5026164c9b4eafc55969d568c12236e257e2699c3",
+   "deps": [
+    "base",
+    "capitalization",
+    "dune",
+    "ocaml",
+    "ppx_helpers",
+    "ppx_let",
+    "ppxlib",
+    "ppxlib_jane"
+   ]
+  },
+  "ppx_template": {
+   "url": "https://github.com/janestreet/ppx_template/archive/29ce5d67fd43eef08612bf573a647a42b95c1ba9.tar.gz",
+   "sha256": "58d11099587723d9aa370dc2b0cd926d45d7afa288048c40140f084e49e93aa5",
+   "deps": [
+    "dune",
+    "nonempty_list_type",
+    "ocaml",
+    "ppx_helpers",
+    "ppxlib",
+    "ppxlib_jane",
+    "sexplib0"
+   ]
+  },
+  "ppx_tydi": {
+   "url": "https://github.com/janestreet/ppx_tydi/archive/a5b94bc8c18fa1aae6bef29194e4f57f3439f937.tar.gz",
+   "sha256": "98125b8864e923864c1b01fabb9d4015c2628ada8aeeb7b43f22fdd6dc11e845",
+   "deps": [
+    "dune",
+    "ocaml",
+    "ppx_helpers",
+    "ppxlib"
+   ]
+  },
+  "ppx_typed_fields": {
+   "url": "https://github.com/janestreet/ppx_typed_fields/archive/377737dde6b22dc0119407f9b5679921aba275a5.tar.gz",
+   "sha256": "d3dcb461bf5c44fcd151adfc8cd51c66cf6f603655c2eec6a4c74d552c885308",
+   "deps": [
+    "base",
+    "dune",
+    "ocaml",
+    "ppx_base",
+    "ppx_compare",
+    "ppx_enumerate",
+    "ppx_globalize",
+    "ppx_hash",
+    "ppx_helpers",
+    "ppx_pipebang",
+    "ppx_sexp_conv",
+    "ppx_sexp_message",
+    "ppx_string",
+    "ppx_template",
+    "ppxlib",
+    "ppxlib_jane",
+    "sexplib",
+    "sexplib0",
+    "univ_map"
+   ]
+  },
+  "ppx_typerep_conv": {
+   "url": "https://github.com/janestreet/ppx_typerep_conv/archive/350817c02a022b31fd4082ef1922c667f60b3268.tar.gz",
+   "sha256": "f684091ad2717b774fd37ab89cc71934f3e2baf5e30e34a99bfdfc4c07138d8e",
+   "deps": [
+    "dune",
+    "ocaml",
+    "ppx_helpers",
+    "ppx_let",
+    "ppxlib",
+    "ppxlib_jane",
+    "typerep"
+   ]
+  },
+  "ppx_var_name": {
+   "url": "https://github.com/janestreet/ppx_var_name/archive/f1c47f2b588d0f2f7ad8cea84bb6431ea4fe595a.tar.gz",
+   "sha256": "7168747ba4bc0234602ff6314a7e91c61b52fe1e2bc8892e3a685a4b8b2bb1f3",
+   "deps": [
+    "dune",
+    "ocaml",
+    "ppx_helpers",
+    "ppxlib"
+   ]
+  },
+  "ppx_variants_conv": {
+   "url": "https://github.com/janestreet/ppx_variants_conv/archive/6a28f9a4c96ab8f705ceb825e34c5490ca827d65.tar.gz",
+   "sha256": "a489495eb546e81a7fd81b4d9cfa0aa8bacdf13b465b639fd0d3783fcf3e4e3b",
+   "deps": [
+    "dune",
+    "ocaml",
+    "ppx_helpers",
+    "ppxlib",
+    "ppxlib_jane",
+    "variantslib"
+   ]
+  },
+  "ppxlib_jane": {
+   "url": "https://github.com/janestreet/ppxlib_jane/archive/69d851949ccacb066be3a775688d236d2630fb41.tar.gz",
+   "sha256": "60977a0e0dbcb3114f2325e3787f5d601170417b8ae116e4f4d08168a1f1ab25",
+   "deps": [
+    "dune",
+    "ocaml",
+    "ppxlib"
+   ]
+  },
+  "sexp_type": {
+   "url": "https://github.com/janestreet/sexp_type/archive/6d16004ed65cbed153c130d4beba1c5655146152.tar.gz",
+   "sha256": "decc669e2772c6e85cef4be08c049a15e195bade07d5874d2ea5522b99454697",
+   "deps": [
+    "basement",
+    "dune",
+    "ocaml"
+   ]
+  },
+  "sexplib": {
+   "url": "https://github.com/janestreet/sexplib/archive/0d8c37cd630ef582b0306f86039b0635742229c8.tar.gz",
+   "sha256": "919b32ff69d6d279b992361192fc1072ba628738d1e3ae5049ede1916dc224bf",
+   "deps": [
+    "basement",
+    "dune",
+    "num",
+    "ocaml",
+    "parsexp",
+    "sexplib0"
+   ]
+  },
+  "sexplib0": {
+   "url": "https://github.com/janestreet/sexplib0/archive/fa0e3d946497158cff0075a8a72dae2390868fef.tar.gz",
+   "sha256": "a19e14058c104f454846b0297c6e01ce4e50b0c35223a7e838ada0ef3dcf531d",
+   "deps": [
+    "basement",
+    "dune",
+    "ocaml",
+    "sexp_type"
+   ]
+  },
+  "small_numbers_shim": {
+   "url": "https://github.com/janestreet/small_numbers_shim/archive/d143144aa968ddf92674826479acf3c92bd94a2b.tar.gz",
+   "sha256": "f9ffaabae18af161b79b8496b466efc5e325ee9b6bccc35d6f5920df946de26b",
+   "deps": [
+    "dune",
+    "ocaml"
+   ]
+  },
+  "splittable_random": {
+   "url": "https://github.com/janestreet/splittable_random/archive/0520397c5dcd3b7ede6e671ad20a7453d3ec59f8.tar.gz",
+   "sha256": "9817c78d7781704df5f99b021456da405cfee3dff72c9ee1ed59b3c8a1a8963b",
+   "deps": [
+    "base",
+    "basement",
+    "capsule0",
+    "dune",
+    "ocaml",
+    "ppx_assert",
+    "ppx_bench",
+    "ppx_inline_test",
+    "ppx_sexp_message",
+    "ppx_template"
+   ]
+  },
+  "stdio": {
+   "url": "https://github.com/janestreet/stdio/archive/79fb24125fffca751cdaffe39d2413492f33b2f5.tar.gz",
+   "sha256": "ce15d0262e28006d0892929fdfaee72522dd20a9013ee0dad0291b95389a1438",
+   "deps": [
+    "base",
+    "dune",
+    "ocaml",
+    "sexplib0"
+   ]
+  },
+  "string_dict": {
+   "url": "https://github.com/janestreet/string_dict/archive/ae063a4626801bff1802d8a213cdfa5a59150289.tar.gz",
+   "sha256": "47c35cecaee5143cb1f6ed850e766cbd1e7f7e9d9fae36869d0fa889bc056d48",
+   "deps": [
+    "base",
+    "basement",
+    "dune",
+    "ocaml",
+    "ppx_compare",
+    "ppx_hash"
+   ]
+  },
+  "time_now": {
+   "url": "https://github.com/janestreet/time_now/archive/3538b27739f7f813c03b54d219155178bb5a230f.tar.gz",
+   "sha256": "f9a539bf676193f3ca88c7fdedbd50c787b8322677bce38491feedca126fe961",
+   "deps": [
+    "base",
+    "dune",
+    "jane-street-headers",
+    "jst-config",
+    "ocaml",
+    "ppx_optcomp"
+   ]
+  },
+  "typerep": {
+   "url": "https://github.com/janestreet/typerep/archive/d6729f7ec8cf025a20ca0482c91844cbcf7d3b2f.tar.gz",
+   "sha256": "f330754b263c3ff0f27021f7f4d2fd858951fcf59bb4bc3042a1545a97b3ab02",
+   "deps": [
+    "base",
+    "basement",
+    "dune",
+    "ocaml",
+    "portable",
+    "ppx_template",
+    "small_numbers_shim"
+   ]
+  },
+  "unique": {
+   "url": "https://github.com/janestreet/unique/archive/1690246740527051e0f29dbf211c8e6ad552ca86.tar.gz",
+   "sha256": "8dac1a1ff0fb09bb216ecce5d459382af8bec88ccf49faae7cacf739f616cd44",
+   "deps": [
+    "basement",
+    "dune",
+    "ocaml",
+    "ppx_template"
+   ]
+  },
+  "univ_map": {
+   "url": "https://github.com/janestreet/univ_map/archive/68aaf7bb7c36c8f0b62988246e89da11348f644c.tar.gz",
+   "sha256": "91526477be68448727d6f3401c76a20be913dc4499593c83d6fc1cc0ba12f630",
+   "deps": [
+    "base",
+    "dune",
+    "ocaml",
+    "ppx_base",
+    "ppx_here",
+    "ppx_inline_test",
+    "ppx_sexp_message",
+    "ppx_sexp_value"
+   ]
+  },
+  "variantslib": {
+   "url": "https://github.com/janestreet/variantslib/archive/350c87b9c4972715acfe54827bfe14aab417e8ba.tar.gz",
+   "sha256": "8f01f8e56af8e8bf17f2785d8a4fb1e249c07cd922d370ba2420d7d217f08182",
+   "deps": [
+    "base",
+    "dune",
+    "ocaml"
+   ]
+  }
+ }
+}

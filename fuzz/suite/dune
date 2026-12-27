@@ -1,0 +1,8 @@
+(library
+ (name core_fuzz_suite)
+ (enabled_if
+  (= %{profile} fuzz))
+ (inline_tests)
+ (libraries core)
+ (preprocess
+  (pps ppx_jane)))
